@@ -144,7 +144,8 @@ void FTVectoriser::ProcessContours()
     for (int i = 0; i < ftContourCount; ++i)
     {
         FT_Vector* pointList = &outline.points[startIndex];
-        char* tagList = &outline.tags[startIndex];
+        // FreeType 2.13.3+ declares outline tags as unsigned char.
+        char* tagList = reinterpret_cast<char*>(&outline.tags[startIndex]);
 
         endIndex = outline.contours[i];
         contourLength = (endIndex - startIndex) + 1;
